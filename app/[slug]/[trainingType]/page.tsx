@@ -1,51 +1,29 @@
 import type { Metadata } from "next"
-import { getRouteKeyBySlug, getTrainingTypeKeyFromSlug } from "@/lib/i18n/routes"
-import { translations, type Locale } from "@/lib/i18n"
-import { getTrainingTypeMetadata } from "@/lib/seo"
-import { getDefaultLocale } from "@/lib/i18n/config"
-import { TrainingTypeDetailPageClient } from "@/components/pages/training-type-detail-page-client"
+import { notFound } from "next/navigation"
+import { TrainingTypeDetailPage } from "@/components/pages/training-type-detail-page"
+import { getRouteKey } from "@/lib/i18n/routes/route-slugs"
+import { getTrainingTypeKeyFromSlug } from "@/lib/i18n/routes/training-type-routes"
+import { getTrainingTypeMetadata } from "@/lib/seo/training-type-metadata"
 
-const defaultLocale = getDefaultLocale()
-
-export async function generateMetadata({
-  params,
-}: {
+interface TrainingTypePageProps {
   params: Promise<{ slug: string; trainingType: string }>
-}): Promise<Metadata> {
-  const { slug, trainingType } = await params
-
-  // Check if this is the training types page
-  const routeKey = getRouteKeyBySlug(slug)
-  if (routeKey !== "trainingTypes") {
-    return getTrainingTypeMetadata(defaultLocale, "", trainingType)
-  }
-
-  // Get the training type key from the slug (checks all locales)
-  const typeKey = getTrainingTypeKeyFromSlug(trainingType, translations)
-
-  if (!typeKey) {
-    return getTrainingTypeMetadata(defaultLocale, "", trainingType)
-  }
-
-  // Try to detect locale from slug
-  let locale: Locale = defaultLocale
-  const locales: Locale[] = ["nl", "en", "de"]
-  for (const loc of locales) {
-    const trainingTypesSlug =
-      loc === "nl" ? "trainingsvormen" : loc === "de" ? "trainingsformen" : "training-types"
-    if (slug === trainingTypesSlug) {
-      locale = loc
-      break
-    }
-  }
-
-  return getTrainingTypeMetadata(locale, typeKey, trainingType)
 }
 
-export default async function TrainingTypeDetailSlugPage({
-  params,
-}: {
-  params: Promise<{ slug: string; trainingType: string }>
-}) {
-  return <TrainingTypeDetailPageClient params={params} />
+/** The training type key, or null when the URL is not a training type page. */
+function findTrainingTypeKey(slug: string, trainingType: string): string | null {
+  if (getRouteKey(slug) !== "trainingTypes") return null
+  return getTrainingTypeKeyFromSlug(trainingType)
+}
+
+export async function generateMetadata({ params }: TrainingTypePageProps): Promise<Metadata> {
+  const { slug, trainingType } = await params
+  const typeKey = findTrainingTypeKey(slug, trainingType)
+  return typeKey ? getTrainingTypeMetadata(typeKey, trainingType) : {}
+}
+
+export default async function TrainingTypeDetailSlugPage({ params }: TrainingTypePageProps) {
+  const { slug, trainingType } = await params
+  const typeKey = findTrainingTypeKey(slug, trainingType)
+  if (!typeKey) notFound()
+  return <TrainingTypeDetailPage typeKey={typeKey} />
 }

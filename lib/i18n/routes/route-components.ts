@@ -1,14 +1,10 @@
+import type { ComponentType } from "react"
+import { CreateSchedulePage } from "@/components/pages/create-schedule-page"
 import { MethodPage } from "@/components/pages/method-page"
 import { TrainingTypesPage } from "@/components/pages/training-types-page"
-import { CreateSchedulePage } from "@/components/pages/create-schedule-page"
-import type { ComponentType } from "react"
-import type { RouteKey } from "./route-registry"
+import type { RouteKey } from "./route-slugs"
 
-/**
- * Route key to component mapping
- * Exported for backward compatibility
- */
-export const routeComponents: Record<RouteKey, ComponentType> = {
+export const ROUTE_COMPONENTS: Record<RouteKey, ComponentType> = {
   method: MethodPage,
   trainingTypes: TrainingTypesPage,
   createSchedule: CreateSchedulePage,

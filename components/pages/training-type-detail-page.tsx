@@ -3,8 +3,8 @@
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { useLanguage } from "@/components/language-provider"
-import { getRoutes } from "@/lib/i18n/routes"
-import { translations } from "@/lib/i18n"
+import { ROUTES } from "@/lib/i18n/routes/route-slugs"
+import { translations } from "@/lib/i18n/types"
 import { BackLink } from "@/components/ui/back-link"
 import { ProTipCard } from "@/components/ui/pro-tip-card"
 import { CheckCircle, Clock } from "lucide-react"
@@ -14,13 +14,13 @@ interface TrainingTypeDetailPageProps {
 }
 
 export function TrainingTypeDetailPage({ typeKey }: TrainingTypeDetailPageProps) {
-  const { t, locale } = useLanguage()
-  const routes = getRoutes(locale)
+  const { t } = useLanguage()
+  const routes = ROUTES
 
   // Get training type data directly from translations
   const trainingTypeData =
-    translations[locale]?.pages?.trainingTypes?.types?.[
-      typeKey as keyof typeof translations.nl.pages.trainingTypes.types
+    translations.pages?.trainingTypes?.types?.[
+      typeKey as keyof typeof translations.pages.trainingTypes.types
     ]
 
   // Check if training type exists

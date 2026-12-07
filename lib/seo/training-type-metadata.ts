@@ -1,36 +1,32 @@
 import type { Metadata } from "next"
-import { translations, type Locale } from "../i18n"
-import { routeSlugs } from "../i18n/routes"
+import { translations } from "../i18n/types"
+import { ROUTE_SLUGS } from "../i18n/routes/route-slugs"
 import { MetadataBuilder, type MetadataContent } from "./metadata-builder"
-
-const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://hardloopschematool.nl"
+import { BASE_URL } from "./site-urls"
 
 /**
  * Get training type metadata
  */
-export function getTrainingTypeMetadata(locale: Locale, typeKey: string, slug: string): Metadata {
+export function getTrainingTypeMetadata(typeKey: string, slug: string): Metadata {
   const builder = new MetadataBuilder()
   const typeData =
-    translations[locale]?.pages?.trainingTypes?.types?.[
-      typeKey as keyof typeof translations.nl.pages.trainingTypes.types
+    translations.pages?.trainingTypes?.types?.[
+      typeKey as keyof typeof translations.pages.trainingTypes.types
     ]
-  const appName = translations[locale]?.common?.appName || "Hardloopschematool"
-  const trainingTypesSlug = routeSlugs[locale].trainingTypes
+  const appName = translations.common?.appName || "Hardloopschematool"
+  const trainingTypesSlug = ROUTE_SLUGS.trainingTypes
   const defaultDescription =
-    translations[locale]?.seo?.trainingTypes?.description ||
-    translations[locale]?.common?.description ||
-    ""
+    translations.seo?.trainingTypes?.description || translations.common?.description || ""
 
   const title = typeData?.title ? `${typeData.title} - ${appName}` : `${appName} - Training Type`
   const description = typeData?.description || typeData?.subtitle || defaultDescription
-  const url = `${baseUrl}/${trainingTypesSlug}/${slug}`
+  const url = `${BASE_URL}/${trainingTypesSlug}/${slug}`
 
   const content: MetadataContent = {
     title,
     description,
     url,
     appName,
-    locale,
     type: "article",
   }
 

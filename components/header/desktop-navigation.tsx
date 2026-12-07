@@ -4,7 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useLanguage } from "../language-provider"
 import { ModeToggle } from "../mode-toggle"
-import { getRoutes } from "@/lib/i18n/routes"
+import { ROUTES } from "@/lib/i18n/routes/route-slugs"
 
 interface MenuItem {
   href: string
@@ -14,7 +14,7 @@ interface MenuItem {
 
 interface DesktopNavigationProps {
   menuItems: MenuItem[]
-  routes: ReturnType<typeof getRoutes>
+  routes: typeof ROUTES
 }
 
 export function DesktopNavigation({ menuItems, routes }: DesktopNavigationProps) {
@@ -45,11 +45,6 @@ export function DesktopNavigation({ menuItems, routes }: DesktopNavigationProps)
 
       {/* Controls */}
       <div className="flex items-center gap-3 lg:gap-4 ml-2">
-        {/* Language Toggle */}
-        {/* <div className="relative flex-shrink-0">
-          <LanguageToggle />
-        </div> */}
-
         {/* Dark Mode Toggle */}
         <div className="flex-shrink-0">
           <ModeToggle />

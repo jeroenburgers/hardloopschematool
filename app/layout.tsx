@@ -4,8 +4,7 @@ import { Plus_Jakarta_Sans } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { LanguageProvider } from "@/components/language-provider"
-import { getPageMetadata } from "@/lib/seo"
-import { getDefaultLocale } from "@/lib/i18n/config"
+import { getPageMetadata } from "@/lib/seo/page-metadata"
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-sans",
@@ -14,11 +13,10 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 })
 
-const defaultLocale = getDefaultLocale()
 const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
 
 export const metadata: Metadata = {
-  ...getPageMetadata(defaultLocale, "home"),
+  ...getPageMetadata("home"),
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
@@ -36,7 +34,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang={defaultLocale} suppressHydrationWarning>
+    <html lang="nl" suppressHydrationWarning>
       <head>
         {gaMeasurementId && (
           <>

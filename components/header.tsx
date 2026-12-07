@@ -3,18 +3,18 @@
 import * as React from "react"
 import { useLanguage } from "./language-provider"
 import { Logo } from "./logo"
-import { getRoutes } from "@/lib/i18n/routes"
+import { ROUTES } from "@/lib/i18n/routes/route-slugs"
 import { getMenuItems } from "./header/menu-items"
 import { DesktopNavigation } from "./header/desktop-navigation"
 import { MobileNavigation } from "./header/mobile-navigation"
 
 export function Header() {
-  const { t, locale } = useLanguage()
-  const routes = getRoutes(locale)
+  const { t } = useLanguage()
+  const routes = ROUTES
   const [open, setOpen] = React.useState(false)
 
   // Get menu items configuration
-  const menuItemsConfig = getMenuItems(locale)
+  const menuItemsConfig = getMenuItems()
   // Transform to include translated labels
   const menuItems = menuItemsConfig.map((item) => ({
     ...item,

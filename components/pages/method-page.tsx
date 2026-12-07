@@ -3,7 +3,7 @@
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { useLanguage } from "@/components/language-provider"
-import { getRoutes } from "@/lib/i18n/routes"
+import { ROUTES } from "@/lib/i18n/routes/route-slugs"
 import { CTAButton } from "@/components/ui/cta-button"
 import { StepNumber } from "@/components/ui/step-number"
 import { MethodIllustration } from "@/components/ui/method-illustration"
@@ -11,8 +11,8 @@ import { CheckListItem } from "@/components/ui/check-list-item"
 import { SectionHeader } from "@/components/ui/section-header"
 
 export function MethodPage() {
-  const { t, locale } = useLanguage()
-  const routes = getRoutes(locale)
+  const { t } = useLanguage()
+  const routes = ROUTES
 
   return (
     <div className="min-h-screen">

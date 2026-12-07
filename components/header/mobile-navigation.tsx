@@ -8,7 +8,7 @@ import { useLanguage } from "../language-provider"
 import { ModeToggle } from "../mode-toggle"
 import { Logo } from "../logo"
 import { Sheet, SheetContent, SheetTrigger } from "../ui/sheet"
-import { getRoutes } from "@/lib/i18n/routes"
+import { ROUTES } from "@/lib/i18n/routes/route-slugs"
 
 interface MenuItem {
   href: string
@@ -18,7 +18,7 @@ interface MenuItem {
 
 interface MobileNavigationProps {
   menuItems: MenuItem[]
-  routes: ReturnType<typeof getRoutes>
+  routes: typeof ROUTES
   open: boolean
   onOpenChange: (open: boolean) => void
 }
@@ -30,7 +30,6 @@ export function MobileNavigation({ menuItems, routes, open, onOpenChange }: Mobi
   return (
     <div className="md:hidden flex items-center gap-2 flex-shrink-0">
       <div className="flex items-center gap-1.5">
-        {/* <LanguageToggle /> */}
         <ModeToggle />
       </div>
       <Sheet open={open} onOpenChange={onOpenChange}>
@@ -133,7 +132,6 @@ export function MobileNavigation({ menuItems, routes, open, onOpenChange }: Mobi
               <div className="flex flex-col gap-3">
                 {/* Controls */}
                 <div className="flex items-center justify-center gap-3 pb-3">
-                  {/* <LanguageToggle /> */}
                   <ModeToggle />
                 </div>
                 {/* CTA Button */}

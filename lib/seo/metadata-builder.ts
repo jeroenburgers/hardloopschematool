@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import type { Locale } from "../i18n/types"
 
 /**
  * Interface for metadata content
@@ -9,7 +8,6 @@ export interface MetadataContent {
   description: string
   url: string
   appName: string
-  locale: Locale
   type?: "website" | "article"
 }
 
@@ -41,7 +39,7 @@ export class MetadataBuilder implements IMetadataBuilder {
       description: content.description,
       url: content.url,
       siteName: content.appName,
-      locale: this.getOpenGraphLocale(content.locale),
+      locale: "nl_NL",
       type: content.type || "website",
     }
   }
@@ -72,14 +70,5 @@ export class MetadataBuilder implements IMetadataBuilder {
         "max-snippet": -1,
       },
     }
-  }
-
-  protected getOpenGraphLocale(locale: Locale): string {
-    const openGraphLocaleMap: Record<Locale, string> = {
-      nl: "nl_NL",
-      en: "en_US",
-      de: "de_DE",
-    }
-    return openGraphLocaleMap[locale]
   }
 }

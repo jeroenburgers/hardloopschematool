@@ -1,105 +1,34 @@
 import type { MetadataRoute } from "next"
-import { routeSlugs } from "@/lib/i18n/routes"
-import { getDefaultLocale } from "@/lib/i18n/config"
+import { SCHEDULE_PAGE_SLUGS } from "@/features/example-schedules/domain/schedule-pages"
+import { ROUTE_SLUGS } from "@/lib/i18n/routes/route-slugs"
+import { getTrainingTypeKeys, getTrainingTypeSlug } from "@/lib/i18n/routes/training-type-routes"
+import { BASE_URL } from "@/lib/seo/site-urls"
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://hardloopschematool.nl"
-const defaultLocale = getDefaultLocale()
+type ChangeFrequency = MetadataRoute.Sitemap[number]["changeFrequency"]
 
+/** Every public page of the site. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = routeSlugs[defaultLocale]
-
-  // Static pages
-  const staticPages: MetadataRoute.Sitemap = [
-    {
-      url: BASE_URL,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${BASE_URL}/${routes.method}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/${routes.trainingTypes}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/${routes.createSchedule}`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/voorbeeldschemas`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-  ]
-
-  // Example schedule pages
-  const exampleSchedules: MetadataRoute.Sitemap = [
-    {
-      url: `${BASE_URL}/5km-hardloopschema`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/10km-hardloopschema`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/5km-pr-hardloopschema`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/marathon-hardloopschema`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-  ]
-
-  // Multi-language routes (if needed in the future)
-  const multiLanguagePages: MetadataRoute.Sitemap = []
-
-  // Add English and German versions if they exist
-  const locales: Array<"nl" | "en" | "de"> = ["nl", "en", "de"]
-  locales.forEach((locale) => {
-    if (locale !== defaultLocale) {
-      const localeRoutes = routeSlugs[locale]
-      multiLanguagePages.push(
-        {
-          url: `${BASE_URL}/${localeRoutes.method}`,
-          lastModified: new Date(),
-          changeFrequency: "monthly",
-          priority: 0.7,
-        },
-        {
-          url: `${BASE_URL}/${localeRoutes.trainingTypes}`,
-          lastModified: new Date(),
-          changeFrequency: "monthly",
-          priority: 0.7,
-        },
-        {
-          url: `${BASE_URL}/${localeRoutes.createSchedule}`,
-          lastModified: new Date(),
-          changeFrequency: "weekly",
-          priority: 0.6,
-        },
-      )
-    }
+  const slugs = ROUTE_SLUGS
+  const lastModified = new Date()
+  const page = (path: string, changeFrequency: ChangeFrequency, priority: number) => ({
+    url: `${BASE_URL}${path}`,
+    lastModified,
+    changeFrequency,
+    priority,
   })
 
-  return [...staticPages, ...exampleSchedules, ...multiLanguagePages]
+  const trainingTypePages = getTrainingTypeKeys()
+    .map((typeKey) => getTrainingTypeSlug(typeKey))
+    .filter((typeSlug): typeSlug is string => Boolean(typeSlug))
+    .map((typeSlug) => page(`/${slugs.trainingTypes}/${typeSlug}`, "monthly", 0.7))
+
+  return [
+    page("", "weekly", 1),
+    page(`/${slugs.method}`, "monthly", 0.9),
+    page(`/${slugs.trainingTypes}`, "monthly", 0.9),
+    page(`/${slugs.createSchedule}`, "weekly", 0.8),
+    page("/voorbeeldschemas", "weekly", 0.9),
+    ...SCHEDULE_PAGE_SLUGS.map((slug) => page(`/${slug}`, "monthly", 0.8)),
+    ...trainingTypePages,
+  ]
 }
