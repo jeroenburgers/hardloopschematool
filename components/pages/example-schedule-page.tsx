@@ -20,7 +20,10 @@ import {
   Heart,
   Play,
 } from "lucide-react"
-import type { RunningSchedule, TrainingDay } from "@/lib/types/schedule"
+import type {
+  RunningSchedule,
+  TrainingDay,
+} from "@/features/example-schedules/domain/running-schedule"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 

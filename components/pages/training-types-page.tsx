@@ -3,8 +3,8 @@
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { useLanguage } from "@/components/language-provider"
-import { getRoutes } from "@/lib/i18n/routes"
-import { translations } from "@/lib/i18n"
+import { ROUTES } from "@/lib/i18n/routes/route-slugs"
+import { translations } from "@/lib/i18n/types"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { SectionHeader } from "@/components/ui/section-header"
@@ -109,9 +109,9 @@ const trainingTypes = [
 ]
 
 export function TrainingTypesPage() {
-  const { t, locale } = useLanguage()
-  const routes = getRoutes(locale)
-  const trainingTypesData = translations[locale]?.pages?.trainingTypes
+  const { t } = useLanguage()
+  const routes = ROUTES
+  const trainingTypesData = translations.pages?.trainingTypes
 
   return (
     <div className="min-h-screen">

@@ -2,43 +2,22 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
+import { storePreset } from "@/features/schedule-tool/data/preset-storage"
+import { GOAL_IDS, type GoalId } from "@/features/schedule-tool/domain/options"
+import { ROUTES } from "@/lib/i18n/routes/route-slugs"
+import { translations } from "@/lib/i18n/types"
 import { useLanguage } from "./language-provider"
-import Image from "next/image"
 import { Badge } from "./ui/badge"
-import { useActiveRunners } from "@/hooks/use-active-runners"
-import { getRoutes } from "@/lib/i18n/routes"
-import type { Goal } from "@/lib/types/schedule"
-
-/**
- * Map select value to Goal type
- */
-function mapSelectValueToGoal(value: string): Goal {
-  const goalMap: Record<string, Goal> = {
-    "5k": "5 kilometer",
-    "10k": "10 kilometer",
-    "15k": "15 kilometer",
-    "10m": "10 mijl (16,1 kilometer)",
-    halfMarathon: "Halve marathon (21,1 kilometer)",
-    "30k": "30 kilometer",
-    marathon: "Marathon (42,2 kilometer)",
-    fitness: "Conditie / Gezondheid",
-  }
-  return goalMap[value] || "5 kilometer"
-}
 
 export function Hero() {
-  const { t, locale } = useLanguage()
+  const { t } = useLanguage()
   const router = useRouter()
-  const routes = getRoutes(locale)
-  const { emoji, message, isReady } = useActiveRunners()
-  const [selectedGoal, setSelectedGoal] = useState<string>("5k")
+  const routes = ROUTES
+  const goalLabels = translations.tool.goals
+  const [selectedGoal, setSelectedGoal] = useState<GoalId>("5k")
 
   const handleStart = () => {
-    const goal = mapSelectValueToGoal(selectedGoal)
-    // Store goal in sessionStorage instead of URL
-    if (typeof window !== "undefined") {
-      sessionStorage.setItem("initialGoal", goal)
-    }
+    storePreset({ goal: selectedGoal })
     router.push(routes.createSchedule)
   }
 
@@ -64,22 +43,23 @@ export function Hero() {
         </div>
         <div className="p-2.5 sm:p-3 bg-white dark:bg-zinc-800 rounded-2xl sm:rounded-[2.5rem] shadow-2xl flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
           <div className="flex-1 w-full px-4 sm:px-6 py-2">
-            <label className="block text-left text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-zinc-400 dark:text-zinc-500 mb-0.5">
+            <label
+              htmlFor="hero-goal"
+              className="block text-left text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-0.5"
+            >
               {t("hero.form.label")}
             </label>
             <select
+              id="hero-goal"
               value={selectedGoal}
-              onChange={(e) => setSelectedGoal(e.target.value)}
+              onChange={(event) => setSelectedGoal(event.target.value as GoalId)}
               className="w-full bg-transparent text-base sm:text-lg font-black text-zinc-950 dark:text-zinc-50 outline-none appearance-none cursor-pointer hover:text-orange-600 dark:hover:text-orange-500 transition-colors"
             >
-              <option value="5k">{t("hero.form.options.5k")}</option>
-              <option value="10k">{t("hero.form.options.10k")}</option>
-              <option value="15k">{t("hero.form.options.15k")}</option>
-              <option value="10m">{t("hero.form.options.10m")}</option>
-              <option value="halfMarathon">{t("hero.form.options.halfMarathon")}</option>
-              <option value="30k">{t("hero.form.options.30k")}</option>
-              <option value="marathon">{t("hero.form.options.marathon")}</option>
-              <option value="fitness">{t("hero.form.options.fitness")}</option>
+              {GOAL_IDS.map((goal) => (
+                <option key={goal} value={goal}>
+                  {goalLabels[goal]}
+                </option>
+              ))}
             </select>
           </div>
           <button
@@ -97,43 +77,6 @@ export function Hero() {
           <span className="hidden sm:inline">•</span>
           <span className="flex items-center gap-2">{t("hero.features.proven")}</span>
         </div>
-        {isReady && (
-          <div className="flex items-center gap-2 sm:gap-3 px-4 sm:px-6 py-2.5 sm:py-3 bg-zinc-900/50 dark:bg-zinc-800/50 backdrop-blur-md rounded-xl sm:rounded-2xl border border-white/5 dark:border-zinc-700/50 shadow-inner w-full sm:w-auto mx-auto">
-            <div className="flex -space-x-2 flex-shrink-0">
-              <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full border-2 border-zinc-900 dark:border-zinc-800 bg-zinc-800 dark:bg-zinc-700 overflow-hidden">
-                <Image
-                  src="https://i.pravatar.cc/100?u=123"
-                  alt="User"
-                  width={24}
-                  height={24}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full border-2 border-zinc-900 dark:border-zinc-800 bg-zinc-800 dark:bg-zinc-700 overflow-hidden">
-                <Image
-                  src="https://i.pravatar.cc/100?u=246"
-                  alt="User"
-                  width={24}
-                  height={24}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full border-2 border-zinc-900 dark:border-zinc-800 bg-zinc-800 dark:bg-zinc-700 overflow-hidden">
-                <Image
-                  src="https://i.pravatar.cc/100?u=369"
-                  alt="User"
-                  width={24}
-                  height={24}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </div>
-            <div className="text-[10px] sm:text-[11px] font-black text-orange-500 uppercase tracking-widest animate-pulse whitespace-nowrap overflow-hidden text-ellipsis min-w-0 flex-1 sm:flex-none">
-              {emoji ? `${emoji} ` : ""}
-              {message}
-            </div>
-          </div>
-        )}
       </div>
     </div>
   )

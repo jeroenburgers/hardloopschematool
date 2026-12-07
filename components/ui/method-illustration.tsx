@@ -2,8 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
-import { useLanguage } from "@/components/language-provider"
-import { translations } from "@/lib/i18n"
+import { translations } from "@/lib/i18n/types"
 
 type MethodIllustrationVariant = "intake" | "logic" | "output"
 
@@ -162,8 +161,7 @@ function SvgOutput({ ariaLabel }: { ariaLabel: string }) {
 }
 
 export function MethodIllustration({ variant, caption, className }: MethodIllustrationProps) {
-  const { locale } = useLanguage()
-  const illustrations = translations[locale].common.illustrations
+  const illustrations = translations.common.illustrations
 
   const Illustration = React.useMemo(() => {
     if (variant === "intake") return SvgIntake

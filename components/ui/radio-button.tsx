@@ -11,6 +11,7 @@ interface RadioButtonProps {
   icon?: ReactNode
   className?: string
   error?: boolean
+  disabled?: boolean
 }
 
 export function RadioButton({
@@ -20,6 +21,7 @@ export function RadioButton({
   icon,
   className = "",
   error = false,
+  disabled = false,
 }: RadioButtonProps) {
   return (
     <button
@@ -27,6 +29,7 @@ export function RadioButton({
       onClick={onChange}
       role="radio"
       aria-checked={checked}
+      aria-disabled={disabled || undefined}
       aria-invalid={error && !checked ? true : undefined}
       className={`group relative flex items-center gap-4 p-4 rounded-xl border-2 text-left transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-zinc-950 ${
         error && !checked

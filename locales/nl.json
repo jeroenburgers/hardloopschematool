@@ -18,7 +18,7 @@
     },
     "home": {
       "title": "Maak je hardloopschema op maat - Hardloopschematool",
-      "description": "Gevalideerd door ervaren coaches. Sluit je aan bij +8.400 lopers die dit jaar hun doelen bereikten met onze beproefde loop-methodiek."
+      "description": "Hardloopschema op maat voor jouw niveau, doel en agenda. Gebaseerd op bewezen trainingsprincipes, van 5 kilometer tot marathon."
     },
     "method": {
       "title": "Onze Methode - Hardloopschematool",
@@ -37,56 +37,15 @@
     "badge": "Professioneel hardloopschema",
     "title": "Hardloopschema",
     "titleHighlight": "op maat",
-    "description": "Stop met zoeken. Krijg binnen 2 minuten een hardloopschema op maat dat rekening houdt met jouw niveau, doel en agenda. Sluit je aan bij +8.400 lopers die dit jaar hun doelen bereikten met onze schema's.",
+    "description": "Stop met zoeken. Krijg binnen 2 minuten een hardloopschema op maat dat rekening houdt met jouw niveau, doel en agenda.",
     "form": {
       "label": "Kies je uitdaging",
-      "options": {
-        "5k": "5 kilometer",
-        "10k": "10 kilometer",
-        "15k": "15 kilometer",
-        "10m": "10 mijl (16,1 kilometer)",
-        "halfMarathon": "Halve marathon (21,1 kilometer)",
-        "30k": "30 kilometer",
-        "marathon": "Marathon (42,2 kilometer)",
-        "fitness": "Conditie / Gezondheid"
-      },
       "button": "Start Mijn Analyse",
       "price": "Vanaf €9,95"
     },
     "features": {
       "professional": "✓ Professionele Opbouw",
       "proven": "✓ Beproefde Methodiek"
-    },
-    "active": "⚡ Nu actief: 142 lopers bouwen hun schema",
-    "activeRunners": {
-      "morning": {
-        "emoji": "☀️",
-        "messages": [
-          "Nu actief: {aantal} lopers plannen hun training voor vandaag",
-          "Nu actief: {aantal} lopers stellen hun ochtendtraining samen"
-        ]
-      },
-      "daytime": {
-        "emoji": "🏃",
-        "messages": [
-          "Nu actief: {aantal} lopers stellen hun schema samen",
-          "Nu actief: {aantal} lopers werken aan hun trainingsplan"
-        ]
-      },
-      "evening": {
-        "emoji": "⚡",
-        "messages": [
-          "Nu actief: {aantal} lopers bouwen hun schema",
-          "Nu actief: {aantal} lopers creëren hun trainingsplan"
-        ]
-      },
-      "night": {
-        "emoji": "🌙",
-        "messages": [
-          "Nog wakker? {aantal} lopers bereiden hun schema voor morgen voor",
-          "Nog actief: {aantal} lopers plannen hun training voor morgen"
-        ]
-      }
     }
   },
   "header": {
@@ -488,12 +447,6 @@
       "description": "Bekijk gratis voorbeelden van professionele hardloopschema's voor 5km, 10km en marathon. Download complete trainingsschema's met weekoverzicht, trainingsdetails en coach strategie. Perfect als startpunt voor jouw hardloopdoelen."
     }
   },
-  "language": {
-    "select": "Selecteer taal",
-    "nl": "Nederlands",
-    "en": "Engels",
-    "de": "Duits"
-  },
   "home": {
     "blueprints": {
       "title": "Populaire hardloopschema's",
@@ -557,19 +510,11 @@
     ],
     "coachIntro": "Wat is jouw doel?",
     "expertTag": "Gepersonaliseerde Analyse v2.0",
-    "socialProofText": "kies dit ook",
-    "goalPercentages": {
-      "5 kilometer": 15,
-      "10 kilometer": 20,
-      "15 kilometer": 10,
-      "10 mijl (16,1 kilometer)": 8,
-      "Halve marathon (21,1 kilometer)": 18,
-      "30 kilometer": 5,
-      "Marathon (42,2 kilometer)": 12,
-      "Conditie / Gezondheid": 12
-    },
     "focus": "Wat is je focus?",
-    "focusOptions": ["Recreatief", "Prestatiegericht"],
+    "focusOptions": {
+      "recreational": "Recreatief",
+      "performance": "Prestatiegericht"
+    },
     "targetTime": "Wat is je streeftijd?",
     "timeUnits": {
       "hours": "uren",
@@ -577,51 +522,89 @@
       "seconds": "sec"
     },
     "frequency": "Hoe vaak loop je hard in de week?",
-    "frequencyOptions": [
-      "Onregelmatig",
-      "2 dagen",
-      "3 dagen",
-      "4 dagen",
-      "5 dagen",
-      "6 dagen of meer"
-    ],
+    "frequencyOptions": {
+      "irregular": "Onregelmatig",
+      "twoDays": "2 dagen",
+      "threeDays": "3 dagen",
+      "fourDays": "4 dagen",
+      "fiveDays": "5 dagen",
+      "sixDaysOrMore": "6 dagen of meer"
+    },
     "planningMode": "Op welke dagen wil je trainen?",
-    "planningModeOptions": ["Automatisch", "Zelf inplannen"],
+    "planningModeOptions": {
+      "automatic": "Automatisch",
+      "manual": "Zelf inplannen"
+    },
     "selectDays": "Selecteer dagen",
-    "daysOfWeek": ["Maandag", "Dinsdag", "Woensdag", "Donderdag", "Vrijdag", "Zaterdag", "Zondag"],
-    "dayAbbreviations": ["Ma", "Di", "Wo", "Do", "Vr", "Za", "Zo"],
+    "daysOfWeek": {
+      "monday": "Maandag",
+      "tuesday": "Dinsdag",
+      "wednesday": "Woensdag",
+      "thursday": "Donderdag",
+      "friday": "Vrijdag",
+      "saturday": "Zaterdag",
+      "sunday": "Zondag"
+    },
+    "dayAbbreviations": {
+      "monday": "Ma",
+      "tuesday": "Di",
+      "wednesday": "Wo",
+      "thursday": "Do",
+      "friday": "Vr",
+      "saturday": "Za",
+      "sunday": "Zo"
+    },
     "day": "dag",
     "days": "dagen",
-    "goals": [
-      "5 kilometer",
-      "10 kilometer",
-      "15 kilometer",
-      "10 mijl (16,1 kilometer)",
-      "Halve marathon (21,1 kilometer)",
-      "30 kilometer",
-      "Marathon (42,2 kilometer)",
-      "Conditie / Gezondheid"
-    ],
+    "goals": {
+      "5k": "5 kilometer",
+      "10k": "10 kilometer",
+      "15k": "15 kilometer",
+      "10Miles": "10 mijl (16,1 kilometer)",
+      "halfMarathon": "Halve marathon (21,1 kilometer)",
+      "30k": "30 kilometer",
+      "marathon": "Marathon (42,2 kilometer)",
+      "fitness": "Conditie / Gezondheid"
+    },
     "coachLevel": "Wat is jouw niveau?",
-    "levels": [
-      { "id": "Starter", "label": "Starter", "desc": "Nooit eerder gelopen" },
-      { "id": "Beginner", "label": "Beginner", "desc": "5km is een uitdaging" },
-      { "id": "Gemiddeld", "label": "Gemiddeld", "desc": "Loop 1-2x per week" },
-      { "id": "Gevorderd", "label": "Gevorderd", "desc": "Focus op snelheid" },
-      { "id": "Expert", "label": "Expert", "desc": "Wedstrijdloper" }
-    ],
+    "levels": {
+      "starter": {
+        "label": "Starter",
+        "desc": "Nooit eerder gelopen"
+      },
+      "beginner": {
+        "label": "Beginner",
+        "desc": "5km is een uitdaging"
+      },
+      "intermediate": {
+        "label": "Gemiddeld",
+        "desc": "Loop 1-2x per week"
+      },
+      "advanced": {
+        "label": "Gevorderd",
+        "desc": "Focus op snelheid"
+      },
+      "expert": {
+        "label": "Expert",
+        "desc": "Wedstrijdloper"
+      }
+    },
     "coachProfile": "Persoonlijke informatie",
     "gender": "Geslacht",
-    "genders": ["Man", "Vrouw", "Geen voorkeur"],
+    "genders": {
+      "male": "Man",
+      "female": "Vrouw",
+      "unspecified": "Geen voorkeur"
+    },
     "ageGroup": "Leeftijdsgroep",
     "ageGroups": ["<18", "18-25", "26-35", "36-45", "46-55", "56-65", "66+"],
     "coachHealth": "Hoe voel jij je op dit moment?",
-    "healthOptions": [
-      "Topfit (geen klachten)",
-      "Pijntjes (doe voorzichtig)",
-      "Herstellend van een blessure",
-      "Snel vermoeid"
-    ],
+    "healthOptions": {
+      "fit": "Topfit (geen klachten)",
+      "minorPain": "Pijntjes (doe voorzichtig)",
+      "recovering": "Herstellend van een blessure",
+      "fatigued": "Snel vermoeid"
+    },
     "coachRecent": "Laatste prestatie",
     "recentDist": "Welke (PR) afstand heb je recent gelopen?",
     "recentTime": "Wat was jouw tijd?",
@@ -637,14 +620,11 @@
       "firstName": "Voornaam",
       "lastName": "Achternaam",
       "email": "E-mailadres",
-      "address": "Adres",
       "summary": "Samenvatting",
       "product": "Product",
-      "anchorPrice": "€49,95",
-      "price": "€19,95",
       "vat": "incl. btw",
       "investment": "Investering van vandaag:",
-      "comparison": "Een persoonlijke hardloopcoach kost honderden euro's per maand. Jij krijgt nu een gepersonaliseerd schema voor €19,95.",
+      "comparison": "Een persoonlijke hardloopcoach kost al snel honderden euro's per maand. Jij krijgt een gepersonaliseerd schema voor {price}.",
       "summaryGoal": "Doel",
       "summaryFocus": "Focus",
       "summaryTargetTime": "Streeftijd",
@@ -658,12 +638,15 @@
       "placeholders": {
         "firstName": "Jan",
         "lastName": "Jansen",
-        "email": "jan@voorbeeld.nl",
-        "address": "Hoofdstraat 1"
+        "email": "jan@voorbeeld.nl"
       },
       "errorAllFields": "Vul alle velden correct in om door te gaan.",
       "errorWeeks": "Selecteer het aantal weken om door te gaan.",
-      "perWeek": "x per week"
+      "perWeek": "x per week",
+      "summaryWeeks": "Duur",
+      "summaryMethod": "Trainingsmethode",
+      "summaryProfile": "Profiel",
+      "weeksUntil": "{weeks} weken (tot {date})"
     },
     "back": "Terug",
     "next": "Volgende",
@@ -692,7 +675,7 @@
     "coachLoading": "Even geduld, we maken jouw persoonlijke routekaart...",
     "pageTitle": "Jouw",
     "pageTitleHighlight": "hardloopschema",
-    "pageSubtitle": "Het hardloopschema die voor 8.400+ lopers heeft gewerkt",
+    "pageSubtitle": "Op maat voor jouw niveau, doel en agenda",
     "stepLevelSubtitle": "Eerlijkheid geeft de beste resultaten",
     "stepHealthSubtitle": "Jouw veiligheid staat op nummer één",
     "stepRecentSubtitle": "Het nulpunt voor jouw blueprint",
@@ -715,27 +698,27 @@
         "recovering": "Niet geschikt tijdens herstel"
       },
       "methods": {
-        "gebalanceerd": {
+        "balanced": {
           "name": "Gebalanceerd",
           "description": "Een evenwichtige mix van duurlopen, tempo en herstel. Geschikt voor de meeste lopers."
         },
-        "eighty20polarized": {
+        "polarized": {
           "name": "80/20 (Polarized)",
           "description": "80% rustige duurlopen, 20% intensieve training. Bewezen effectief voor prestatieverbetering."
         },
-        "maflagehartslag": {
+        "maf": {
           "name": "MAF (lage hartslag)",
           "description": "Trainen op lage hartslag voor duurzaam uithoudingsvermogen. Ideaal voor beginners en herstel."
         },
-        "runwalkgalloway": {
+        "runWalk": {
           "name": "Run-Walk (Galloway)",
           "description": "Afwisseling tussen hardlopen en wandelen. Perfect voor beginners en lange afstanden."
         },
-        "jackdanielstempozones": {
+        "daniels": {
           "name": "Jack Daniels (tempozones)",
           "description": "Gestructureerde tempozones voor precieze training. Voor gevorderde lopers met prestatiegericht doel."
         },
-        "lydiardfasegericht": {
+        "lydiard": {
           "name": "Lydiard (fasegericht)",
           "description": "Fasegerichte opbouw met focus op basis, kracht en piek. Voor ervaren langeafstandlopers."
         },
@@ -766,6 +749,30 @@
         "title": "Past zich aan",
         "description": "Prijs & planning bewegen mee met afstand en duur"
       }
+    },
+    "timeUnitLabels": {
+      "hours": "Uren",
+      "minutes": "Minuten",
+      "seconds": "Seconden"
+    },
+    "timesPerWeek": "{count}x per week",
+    "errors": {
+      "goal": "Selecteer een doel om door te gaan.",
+      "focus": "Selecteer een focus om door te gaan.",
+      "targetTime": "Vul een streeftijd in om door te gaan.",
+      "implausibleTargetTime": "Deze streeftijd lijkt niet haalbaar voor deze afstand. Controleer uren, minuten en seconden.",
+      "level": "Selecteer een niveau om door te gaan.",
+      "frequency": "Selecteer een frequentie om door te gaan.",
+      "gender": "Selecteer een geslacht om door te gaan.",
+      "ageGroup": "Selecteer een leeftijdsgroep om door te gaan.",
+      "recentDistance": "Selecteer een afstand om door te gaan.",
+      "recentTime": "Vul een tijd in om door te gaan.",
+      "implausibleRecentTime": "Deze tijd lijkt niet te kloppen voor deze afstand. Controleer uren, minuten en seconden.",
+      "startDate": "Selecteer een startdatum om door te gaan.",
+      "targetDays": "Selecteer het aantal dagen per week om door te gaan."
+    },
+    "warnings": {
+      "longDistanceForNewRunner": "Let op: voor een (halve) marathon is meer loopervaring aan te raden. Kies een ruime voorbereiding, of begin met een kortere afstand."
     }
   }
 }

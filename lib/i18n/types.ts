@@ -1,22 +1,9 @@
 import nl from "@/locales/nl.json"
-import en from "@/locales/en.json"
-import de from "@/locales/de.json"
 
-// Infer the type from the Dutch translation (our source of truth)
+/** The app is Dutch only; nl.json holds every text. */
 export type TranslationKeys = typeof nl
 
-// Supported locales
-export type Locale = "nl" | "en" | "de"
-
-// Translation object type
-export type Translations = Record<Locale, TranslationKeys>
-
-// All translations - use type assertion to allow for language-specific keys in nested objects
-export const translations = {
-  nl,
-  en,
-  de,
-} as unknown as Translations
+export const translations: TranslationKeys = nl
 
 // Helper type for nested object paths
 type PathImpl<T, Key extends keyof T> = Key extends string

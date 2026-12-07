@@ -2,12 +2,12 @@
 
 import Link from "next/link"
 import { useLanguage } from "./language-provider"
-import { getRoutes } from "@/lib/i18n/routes"
+import { ROUTES } from "@/lib/i18n/routes/route-slugs"
 import { Zap } from "lucide-react"
 
 export function Footer() {
-  const { t, locale } = useLanguage()
-  const routes = getRoutes(locale)
+  const { t } = useLanguage()
+  const routes = ROUTES
   const appName = t("common.appName")
 
   // Split appName on "Tool" or "tool" to highlight the last part
